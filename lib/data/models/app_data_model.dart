@@ -1,4 +1,5 @@
 import '../../domain/entities/app_data_entity.dart';
+import '../../domain/entities/course_entity.dart';
 import 'course_model.dart';
 
 class HeaderModel extends HeaderEntity {
@@ -116,15 +117,15 @@ class AppDataModel extends AppDataEntity {
 
   factory AppDataModel.fromJson(Map<String, dynamic> json) {
     final home = json['homePage'] as Map<String, dynamic>? ?? {};
-    final coursesList = (json['courses'] as List<dynamic>?)
-            ?.map((e) => CourseModel.fromJson(e as Map<String, dynamic>))
+    final List<CourseEntity> coursesList = (json['courses'] as List<dynamic>?)
+            ?.map<CourseEntity>((e) => CourseModel.fromJson(e as Map<String, dynamic>))
             .toList() ??
-        [];
+        <CourseEntity>[];
 
-    final planItems = (home['learningPlan']?['items'] as List<dynamic>?)
-            ?.map((e) => LearningPlanItemModel.fromJson(e as Map<String, dynamic>))
+    final List<LearningPlanItemEntity> planItems = (home['learningPlan']?['items'] as List<dynamic>?)
+            ?.map<LearningPlanItemEntity>((e) => LearningPlanItemModel.fromJson(e as Map<String, dynamic>))
             .toList() ??
-        [];
+        <LearningPlanItemEntity>[];
 
     return AppDataModel(
       header: HeaderModel.fromJson(

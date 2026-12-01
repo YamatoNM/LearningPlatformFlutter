@@ -56,7 +56,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
             ? state.appData
             : (state as CourseEmptyState).appData;
 
-        final course = appData.courses.firstWhere(
+        final course = appData.courses.cast<CourseEntity>().firstWhere(
           (c) => c.id == widget.courseId,
           orElse: () => appData.courses.first,
         );
