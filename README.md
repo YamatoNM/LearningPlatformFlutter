@@ -1,31 +1,41 @@
-# Learnly - Laborator 3
+# Learning Platform - Flutter Mobile Application
 
-Aplicatie Flutter pentru invatare, construita modular cu `flutter_bloc` si
-incarcare asincrona a datelor din `assets/data.json`.
+Aplicație mobilă Flutter pentru o platformă de învățare online, dezvoltată pe parcursul lucrărilor de laborator.
 
-## Functionalitati
+## 🌿 Git Branches & Versiuni Laboratoare
 
-- stari BLoC: initial, loading, success, empty si error;
-- lista de cursuri cu cautare dupa titlu, autor sau descriere;
-- filtrare dupa categorie si sortare dupa titlu, rating, pret sau durata;
-- adaugare/eliminare din favorite;
-- pagina de detalii cu lista de lectii si marcarea lectiilor finalizate;
-- ecran Home cu progresul de invatare si cursuri populare;
-- componente reutilizabile pentru carduri, loading, empty si error states.
+Proiectul este structurat pe ramuri Git dedicate fiecărui laborator:
 
-## Organizare
+* **`main`**: **Laborator nr 2** – Structura UI inițială, layout-uri responsive și componente de bază ale aplicației.
+* **`lab3`**: **Laborator nr 3** – State Management cu `flutter_bloc` (Cubit), încărcare asincronă a datelor din JSON (`assets/data.json`), gestionarea stărilor aplicației (*Loading*, *Success*, *Empty*, *Error*), căutare în timp real, filtrare pe categorii, sortare și sistem de favorite.
+* **`lab4`**: **Laborator nr 4** – Arhitectură pe straturi (**Clean Architecture**), integrare servicii Web **HTTP REST API** (`package:http`), **JSON Serialization & Deserialization** (`fromJson`/`toJson`) și operații asincrone GET / POST.
 
-- `lib/repositories/` - citirea asincrona a fisierului JSON;
-- `lib/models/` - modelele de date si conversia `fromJson`;
-- `lib/cubits/` - starea si operatiile asupra catalogului;
-- `lib/screens/` - Home, Courses si Course Details;
-- `lib/widgets/` - componente UI reutilizabile;
-- `assets/data.json` - datele aplicatiei.
+---
 
-## Rulare
+## 🏗️ Structură & Arhitectură (`lab3`)
+
+Pe ramura `lab3`, aplicația este organizată folosind **BLoC / Cubit** și încărcare asincronă:
+
+```
+lib/
+├── cubits/          # CourseCubit & CourseState
+├── models/          # AppData, CourseModel, LessonModel, SortOption
+├── repositories/    # CourseRepository (citire asincronă JSON)
+├── screens/         # HomeTab, CoursesTab, FavoritesTab, CourseDetailScreen, LabInfoTab
+└── widgets/         # Componente UI reutilizabile
+```
+
+---
+
+## 🚀 Rulare Proiect
 
 ```bash
+# 1. Descarcă dependențele
 flutter pub get
+
+# 2. Rulează analiza de cod
+flutter analyze
+
+# 3. Pornire aplicație
 flutter run
-flutter test
 ```
