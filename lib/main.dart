@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'repositories/course_repository.dart';
-import 'cubits/course_cubit.dart';
-import 'screens/main_shell.dart';
+import 'core/network/api_client.dart';
+import 'data/datasources/course_local_data_source.dart';
+import 'data/datasources/course_remote_data_source.dart';
+import 'data/repositories/course_repository_impl.dart';
+import 'domain/repositories/course_repository.dart';
+import 'domain/usecases/enroll_course_usecase.dart';
+import 'domain/usecases/get_app_data_usecase.dart';
+import 'presentation/blocs/course_cubit.dart';
+import 'presentation/screens/main_shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,14 +21,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider(
-      create: (context) => CourseRepository(),
+    // 1. Core Infrastructure & Data Sources
+    final apiClient = ApiClient();
+    final localDataSource = CourseLocalDataSource();
+    final remoteDataSource = CourseRemoteDataSource(
+      apiClient: apiClient,
+      localDataSource: localDataSource,
+    );
+
+    // 2. Data Repository Implementation & Domain Repository Contract
+    final ICourseRepository repository = CourseRepositoryImpl(
+      remoteDataSource: remoteDataSource,
+    );
+
+    // 3. Domain Use Cases
+    final getAppDataUseCase = GetAppDataUseCase(repository);
+    final enrollCourseUseCase = EnrollCourseUseCase(repository);
+
+    return RepositoryProvider<ICourseRepository>.value(
+      value: repository,
       child: BlocProvider(
         create: (context) => CourseCubit(
-          repository: context.read<CourseRepository>(),
-        )..loadAppData(),
+          getAppDataUseCase: getAppDataUseCase,
+          enrollCourseUseCase: enrollCourseUseCase,
+        )..fetchAppData(),
         child: MaterialApp(
-          title: 'Learning Platform - Lab 3',
+          title: 'Learning Platform - Lab 4',
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,
